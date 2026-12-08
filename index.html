@@ -3,197 +3,745 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Harnâme: Eşeğin Yolculuğu</title>
-<meta name="description" content="Harnâme’den uyarlanan, üç boyutlu hikâyeli bulmaca oyunu. Eşek olarak yola çık.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:wght@500;800&family=Source+Sans+3:wght@400;600&display=swap">
+<title>Harnâme: Eşeğin Yolculuğu | 3B Hikâyeli Bulmaca Oyunu</title>
+<meta name="description" content="Şeyhî’nin ölümsüz eseri Harnâme’den uyarlanan, üç boyutlu hikâyeli gizlilik ve bulmaca oyunu. Ahırdan kaç, sırları çöz, kaderini yaz.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,500;0,700;0,800;1,500&family=Source+Sans+3:wght@400;600;700&display=swap">
 <style>
 :root{
-  --bg:#0f1c33; --bg2:#17294a; --ink:#f1e6cc; --muted:#aab3c5; --gold:#e3a72f; --madder:#c4503a; --line:#2c4268; --btnink:#0f1c33;
+  --bg:#0d182d; --bg2:#152544; --bg3:#1c3158; --ink:#f3e8cf; --muted:#aeb8cc; --gold:#e5a932; --gold-soft:rgba(229,169,50,.14); --madder:#c9533d; --line:#2b4066; --btnink:#0d182d; --card:rgba(21,37,68,.78);
   box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
 }
+:root[data-theme="light"]{
+  --bg:#f6f0e1; --bg2:#ebe0c5; --bg3:#e0d2ae; --ink:#16253f; --muted:#505668; --gold:#946500; --gold-soft:rgba(148,101,0,.1); --madder:#a63a26; --line:#cbbd93; --btnink:#fff; --card:rgba(255,250,238,.85);
+}
 @media (prefers-color-scheme:light){
-  :root:not([data-theme="dark"]){--bg:#f6f0e0;--bg2:#ebe0c4;--ink:#16253f;--muted:#53586a;--gold:#8f6200;--madder:#a63a26;--line:#cdbf95;--btnink:#fff}
+  :root:not([data-theme="dark"]){--bg:#f6f0e1;--bg2:#ebe0c5;--bg3:#e0d2ae;--ink:#16253f;--muted:#505668;--gold:#946500;--gold-soft:rgba(148,101,0,.1);--madder:#a63a26;--line:#cbbd93;--btnink:#fff;--card:rgba(255,250,238,.85)}
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:5rem}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:"Source Sans 3",system-ui,sans-serif;font-size:1.1rem;line-height:1.65}
+html{scroll-behavior:smooth;scroll-padding-top:4.8rem}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Source Sans 3",system-ui,sans-serif;font-size:1.08rem;line-height:1.68;transition:background .25s ease,color .25s ease;overflow-x:hidden}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
-h1,h2,h3,.logo{font-family:Alegreya,Georgia,serif;line-height:1.1;margin:0}
+h1,h2,h3,h4,.logo{font-family:Alegreya,Georgia,serif;line-height:1.12;margin:0}
 a{color:inherit}
 :focus-visible{outline:3px solid var(--gold);outline-offset:3px}
-.wrap{max-width:1100px;margin:0 auto;padding:0 1.5rem}
-header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--bg);border-bottom:1px solid var(--line)}
-header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:4rem}
-.logo{font-size:1.5rem;font-weight:800;text-decoration:none}
-nav{display:flex;align-items:center;gap:1.75rem}
-nav a{text-decoration:none;color:var(--muted);font-weight:600}
-nav a:hover{color:var(--ink)}
-.btn{display:inline-block;background:var(--gold);color:var(--btnink);font-weight:600;padding:.75rem 1.6rem;border-radius:6px;text-decoration:none;border:2px solid var(--gold)}
-.btn:hover{background:transparent;color:var(--gold)}
+.eyebrow{margin:0 0 .5rem;font-size:.82rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.wrap{max-width:1140px;margin:0 auto;padding:0 1.5rem}
+
+/* Üst Menü */
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:4.2rem;gap:1rem}
+.logo{display:flex;align-items:center;gap:.6rem;font-size:1.5rem;font-weight:800;text-decoration:none}
+.logo-badge{width:2rem;height:2rem;border-radius:50%;border:1.5px solid var(--gold);display:grid;place-items:center;font-size:1.05rem;color:var(--gold)}
+nav{display:flex;align-items:center;gap:1.35rem}
+nav a{text-decoration:none;color:var(--muted);font-weight:600;font-size:.98rem;transition:color .2s}
+nav a:hover{color:var(--gold)}
+.theme-toggle{background:transparent;color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:.38rem .75rem;font:inherit;font-size:.88rem;font-weight:600;cursor:pointer;transition:border-color .2s,color .2s}
+.theme-toggle:hover{border-color:var(--gold);color:var(--gold)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;background:var(--gold);color:var(--btnink);font-weight:700;padding:.8rem 1.65rem;border-radius:7px;text-decoration:none;border:2px solid var(--gold);cursor:pointer;font-family:inherit;font-size:1rem;transition:all .2s ease}
+.btn:hover{background:transparent;color:var(--gold);transform:translateY(-1px)}
 .btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
 .btn.ghost:hover{border-color:var(--gold);color:var(--gold)}
-nav .btn{padding:.45rem 1.1rem;color:var(--btnink)}
+nav .btn{padding:.42rem 1.05rem;font-size:.95rem;color:var(--btnink)}
 nav .btn:hover{color:var(--gold)}
-.hero{display:grid;grid-template-columns:.9fr 1.1fr;gap:3rem;align-items:center;padding:4rem 0}
-h1{font-size:clamp(3.2rem,8vw,5.6rem);font-weight:800;letter-spacing:-.015em;margin-bottom:1.2rem}
-.lead{font-size:1.3rem;color:var(--muted);max-width:30ch;margin:0 0 2rem}
-.actions{display:flex;gap:.9rem;flex-wrap:wrap}
-.scene{border:1px solid var(--line);border-radius:10px;overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,.35)}
-.scene{position:relative}
+
+/* Hero Alanı */
+.hero-wrap{position:relative;overflow:hidden;background:radial-gradient(ellipse at 76% 45%,rgba(229,169,50,.15),transparent 62%)}
+.hero{display:grid;grid-template-columns:.95fr 1.05fr;gap:3rem;align-items:center;padding:4.2rem 0 4.8rem}
+.hero-tag{display:inline-flex;align-items:center;gap:.5rem;padding:.35rem .85rem;border:1px solid rgba(229,169,50,.4);border-radius:99px;background:var(--gold-soft);color:var(--gold);font-size:.84rem;font-weight:700;margin-bottom:1.1rem}
+.hero-tag span{width:7px;height:7px;border-radius:50%;background:var(--gold)}
+h1{font-size:clamp(3rem,6.5vw,5.1rem);font-weight:800;letter-spacing:-.015em;margin-bottom:1.1rem}
+.lead{font-size:1.22rem;color:var(--muted);max-width:36ch;margin:0 0 1.8rem}
+.actions{display:flex;gap:.9rem;flex-wrap:wrap;margin-bottom:2rem}
+.hero-meta{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;padding-top:1.4rem;border-top:1px solid var(--line)}
+.hero-meta div b{display:block;font-family:Alegreya,serif;font-size:1.35rem;color:var(--gold)}
+.hero-meta div span{font-size:.88rem;color:var(--muted)}
+
+.scene{position:relative;border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.45),0 0 0 1px rgba(229,169,50,.28)}
 .scene svg{display:block;width:100%;height:auto}
 .scene img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1}
+.scene-caption{position:absolute;left:1rem;right:1rem;bottom:1rem;z-index:2;display:flex;justify-content:space-between;align-items:center;padding:.55rem .9rem;border-radius:8px;background:rgba(13,24,45,.78);backdrop-filter:blur(8px);border:1px solid rgba(229,169,50,.28);color:#f3e8cf;font-size:.84rem}
+.scene-caption b{color:#e5a932}
 .eye{transform-box:fill-box;transform-origin:center;animation:blink 6s infinite}
 .glow{animation:flicker 3s ease-in-out infinite}
 @keyframes blink{0%,91%,100%{transform:scaleY(1)}94%{transform:scaleY(.08)}}
 @keyframes flicker{0%,100%{opacity:1}50%{opacity:.7}}
-.band{height:14px;opacity:.7;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='14'%3E%3Cpath d='M14 1l6 6-6 6-6-6z' fill='none' stroke='%23e3a72f' stroke-width='1.5'/%3E%3C/svg%3E") repeat-x center}
+
+/* Desen Şeridi & Özellik Bantı */
+.band{height:14px;opacity:.75;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='14'%3E%3Cpath d='M14 1l6 6-6 6-6-6z' fill='none' stroke='%23e5a932' stroke-width='1.5'/%3E%3C/svg%3E") repeat-x center}
 .strip{background:var(--bg2);border-bottom:1px solid var(--line)}
 .strip .wrap{display:grid;grid-template-columns:repeat(3,1fr)}
-.strip div.f{padding:1.8rem 1.5rem;display:flex;gap:1rem;align-items:flex-start}
+.strip div.f{padding:1.9rem 1.5rem;display:flex;gap:1.1rem;align-items:flex-start}
 .strip div.f+div.f{border-left:1px solid var(--line)}
-.strip svg{flex:none;width:2.6rem;height:2.6rem;stroke:var(--gold);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.strip svg{flex:none;width:2.7rem;height:2.7rem;stroke:var(--gold);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .strip h3{font-size:1.35rem;margin-bottom:.3rem}
-.strip p{margin:0;color:var(--muted);font-size:1rem}
-section{padding:5rem 0}
-h2{font-size:clamp(2rem,4vw,2.8rem);font-weight:800;margin-bottom:1.5rem}
-.story .cols{display:grid;grid-template-columns:1fr 1.4fr;gap:3rem}
-.story p{margin:0 0 1.1rem;max-width:60ch}
-.story p.big{font-family:Alegreya,Georgia,serif;font-size:1.6rem;line-height:1.35;color:var(--gold)}
-.arch{width:9rem;height:12rem;margin-top:2rem;border:2px solid var(--gold);border-radius:4.5rem 4.5rem 6px 6px;background:var(--bg2);display:grid;place-items:center;font-family:Alegreya,serif;font-weight:800;font-size:5rem;color:var(--gold)}
-#oyun{background:var(--bg2);border-block:1px solid var(--line)}
-.frame{aspect-ratio:16/9;background:var(--bg);border:1px solid var(--line);border-radius:10px;display:grid;place-items:center;text-align:center;padding:1.5rem}
-.frame svg{width:5.5rem;height:auto;margin-bottom:1rem}
-.frame h3{font-size:1.6rem;margin-bottom:.4rem}
-.frame p{margin:0;color:var(--muted)}
-.team{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem 2.5rem;list-style:none;padding:0;margin:0}
-.team li{display:flex;gap:1rem;align-items:center;padding-bottom:1.2rem;border-bottom:1px solid var(--line)}
-.av{flex:none;width:3.4rem;height:3.4rem;border-radius:50%;display:grid;place-items:center;font-family:Alegreya,serif;font-weight:800;font-size:1.2rem;color:#0f1c33;background:#e3a72f}
-.team li:nth-child(3n+2) .av{background:#c4503a;color:#fff}
+.strip p{margin:0;color:var(--muted);font-size:.98rem}
+
+section{padding:5.2rem 0}
+.sec-head{max-width:640px;margin-bottom:2.6rem}
+h2{font-size:clamp(2.1rem,4vw,3rem);font-weight:800;margin-bottom:.75rem}
+.sec-sub{margin:0;color:var(--muted);font-size:1.12rem}
+
+/* Hikâye & Beyit Bölümü */
+.story .cols{display:grid;grid-template-columns:1fr 1.25fr;gap:3.2rem;align-items:start}
+.story p{margin:0 0 1.15rem}
+.story p.big{font-family:Alegreya,Georgia,serif;font-size:1.65rem;line-height:1.35;color:var(--gold)}
+.poem-card{margin-top:1.8rem;padding:1.6rem 1.8rem;border-left:3px solid var(--gold);border-radius:0 12px 12px 0;background:var(--bg2);border-top:1px solid var(--line);border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.poem-card blockquote{margin:0;font-family:Alegreya,Georgia,serif;font-style:italic;font-size:1.32rem;line-height:1.5;color:var(--ink)}
+.poem-card cite{display:block;margin-top:.65rem;font-style:normal;font-size:.88rem;color:var(--gold);font-weight:600}
+
+/* Oynanış Mekanikleri & Bölümler */
+.alt-bg{background:var(--bg2);border-block:1px solid var(--line)}
+.mech-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.35rem}
+.mech-card{padding:1.6rem;border:1px solid var(--line);border-radius:12px;background:var(--card);transition:transform .25s ease,border-color .25s ease}
+.mech-card:hover{transform:translateY(-4px);border-color:var(--gold)}
+.mech-icon{width:2.8rem;height:2.8rem;border-radius:9px;background:var(--gold-soft);border:1px solid rgba(229,169,50,.35);display:grid;place-items:center;color:var(--gold);margin-bottom:1rem}
+.mech-icon svg{width:1.45rem;height:1.45rem;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.mech-card h3{font-size:1.3rem;margin-bottom:.45rem}
+.mech-card p{margin:0;color:var(--muted);font-size:.96rem}
+
+/* Bölümler (Chapters) */
+.chapters{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.chap{position:relative;padding:1.8rem;border:1px solid var(--line);border-radius:14px;background:var(--bg2);display:flex;flex-direction:column;justify-content:space-between;gap:1.2rem}
+.chap-num{font-family:Alegreya,serif;font-weight:800;font-size:2.4rem;line-height:1;color:var(--gold);opacity:.85}
+.chap h3{font-size:1.45rem;margin:.35rem 0 .5rem}
+.chap p{margin:0;color:var(--muted);font-size:.98rem}
+.chap-tag{align-self:flex-start;padding:.28rem .7rem;border-radius:99px;font-size:.8rem;font-weight:600;border:1px solid var(--line);color:var(--ink)}
+
+/* Karakterler */
+.chars{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.char-card{padding:1.7rem;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+.char-top{display:flex;align-items:center;gap:1rem;margin-bottom:1rem}
+.char-badge{width:3.5rem;height:3.5rem;border-radius:12px;background:var(--gold-soft);border:1px solid rgba(229,169,50,.4);display:grid;place-items:center;font-size:1.7rem}
+.char-card h3{font-size:1.4rem}
+.char-role{font-size:.85rem;color:var(--gold);font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.char-card p{margin:0;color:var(--muted);font-size:.97rem}
+
+/* Oyun Bölümü & Mini İnteraktif Bulmaca */
+.game-coming{display:grid;grid-template-columns:.85fr 1.15fr;align-items:center;gap:2.2rem;padding:2.2rem 2.6rem;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:radial-gradient(ellipse at 20% 50%,rgba(229,169,50,.14),transparent 58%),linear-gradient(125deg,var(--bg),var(--bg2))}
+.coming-art{position:relative;min-height:250px;display:grid;place-items:center}
+.coming-donkey{width:175px;height:175px;filter:drop-shadow(0 15px 20px rgba(0,0,0,.35));animation:float-donkey 4s ease-in-out infinite}
+.donkey-ear-l{transform-origin:78px 72px;animation:ear-twitch 5s ease-in-out infinite}
+.donkey-ear-r{transform-origin:122px 72px;animation:ear-twitch-r 5s ease-in-out infinite}
+.orbit{position:absolute;width:210px;height:210px;border:1px solid rgba(229,169,50,.28);border-radius:50%;animation:orbit-spin 18s linear infinite}
+.orbit-two{width:260px;height:260px;border-style:dashed;animation-direction:reverse;animation-duration:30s}
+.spark{position:absolute;color:var(--gold);font-size:1.8rem;animation:sparkle 2.5s ease-in-out infinite}
+.spark-one{top:20%;right:20%}.spark-two{bottom:18%;left:18%;animation-delay:1s}
+.coming-copy h3{font:800 clamp(2rem,3.8vw,2.8rem)/1.08 Alegreya,Georgia,serif;margin:.4rem 0 .9rem}
+.coming-copy>p:not(.eyebrow){max-width:46ch;color:var(--muted);margin:0 0 1.2rem}
+.game-controls{display:flex;flex-wrap:wrap;align-items:center;gap:.85rem}
+.status-pill{display:inline-flex;align-items:center;gap:.55rem;padding:.5rem .9rem;border:1px solid var(--line);border-radius:99px;color:var(--muted);font-size:.88rem;background:var(--bg)}
+.status-pill i{width:8px;height:8px;border-radius:50%;background:#e5a932;box-shadow:0 0 10px #e5a932}
+
+/* Mini Deneme Bulmacası Kutusu */
+.mini-puzzle{margin-top:1.5rem;padding:1.6rem 1.8rem;border:1px solid rgba(229,169,50,.38);border-radius:14px;background:var(--bg)}
+.mini-puzzle[hidden]{display:none}
+.mini-puzzle h4{font-size:1.35rem;color:var(--gold);margin-bottom:.4rem}
+.mini-puzzle p{margin:0 0 1rem;color:var(--muted);font-size:.98rem}
+.puzzle-opts{display:grid;grid-template-columns:repeat(3,1fr);gap:.75rem}
+.p-opt{padding:.75rem 1rem;border:1px solid var(--line);border-radius:8px;background:var(--bg2);color:var(--ink);font:inherit;font-size:.95rem;font-weight:600;cursor:pointer;text-align:left;transition:all .2s}
+.p-opt:hover{border-color:var(--gold);color:var(--gold)}
+.puzzle-result{margin-top:.9rem;font-weight:600;font-size:.96rem;min-height:1.4rem}
+
+/* Geliştirme Yol Haritası */
+.roadmap{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem}
+.step{padding:1.4rem;border:1px solid var(--line);border-radius:12px;background:var(--bg2)}
+.step.done{border-color:rgba(229,169,50,.55)}
+.step-status{display:inline-block;font-size:.78rem;font-weight:700;padding:.2rem .6rem;border-radius:99px;margin-bottom:.65rem;background:var(--gold-soft);color:var(--gold)}
+.step.pending .step-status{background:rgba(174,184,204,.12);color:var(--muted)}
+.step h3{font-size:1.22rem;margin-bottom:.35rem}
+.step p{margin:0;font-size:.92rem;color:var(--muted)}
+
+/* SSS (Akordeon) */
+.faq-list{display:grid;gap:.85rem;max-width:820px}
+details.faq{border:1px solid var(--line);border-radius:10px;background:var(--bg2);padding:1.1rem 1.4rem}
+details.faq[open]{border-color:var(--gold)}
+details.faq summary{font-family:Alegreya,Georgia,serif;font-size:1.28rem;font-weight:700;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:1rem}
+details.faq summary::-webkit-details-marker{display:none}
+details.faq summary::after{content:"+";font-size:1.5rem;color:var(--gold);line-height:1}
+details.faq[open] summary::after{content:"−"}
+details.faq p{margin:.8rem 0 0;color:var(--muted);font-size:1rem}
+
+/* Ekip */
+.team{display:grid;grid-template-columns:repeat(3,1fr);gap:1.6rem 2rem;list-style:none;padding:0;margin:0}
+.team li{display:flex;gap:1rem;align-items:center;padding:1.1rem;border:1px solid var(--line);border-radius:12px;background:var(--bg2)}
+.av{flex:none;width:3.4rem;height:3.4rem;border-radius:50%;display:grid;place-items:center;font-family:Alegreya,serif;font-weight:800;font-size:1.15rem;color:#0d182d;background:#e5a932;box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--line)}
+.team li:nth-child(3n+2) .av{background:#c9533d;color:#fff}
 .team li:nth-child(3n) .av{background:#7fa6d9}
-.team b{display:block;font-weight:600}
-.team span{color:var(--muted);font-size:1rem}
-footer{padding:2rem 0 3rem;color:var(--muted);font-size:1rem}
-footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding-top:1.5rem}
-@media (max-width:860px){
-  .hero,.story .cols{grid-template-columns:1fr;gap:2rem}
-  .hero{padding:2.5rem 0}
+.team b{display:block;font-weight:700;font-size:1.05rem}
+.team span{color:var(--muted);font-size:.94rem}
+
+/* Footer */
+footer{padding:2.5rem 0 3.2rem;color:var(--muted);font-size:.96rem;background:var(--bg2)}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1.2rem;flex-wrap:wrap}
+.footer-links{display:flex;gap:1.25rem;flex-wrap:wrap}
+.footer-links a{text-decoration:none;color:var(--muted)}
+.footer-links a:hover{color:var(--gold)}
+
+/* Giriş ekranı ve animasyonlar */
+.scroll-progress{position:fixed;z-index:40;top:0;left:0;width:0;height:3px;background:var(--gold);box-shadow:0 0 12px rgba(229,169,50,.65)}
+.visitor-greeting{margin-left:auto;margin-right:.6rem;color:var(--gold);font-size:.88rem;font-weight:700;background:var(--gold-soft);border:1px solid rgba(229,169,50,.3);cursor:pointer;font-family:inherit;padding:.32rem .75rem;border-radius:99px;transition:all .2s}
+.visitor-greeting:hover{border-color:var(--gold)}
+.entry-gate{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:1.25rem;background:radial-gradient(ellipse at 50% 35%,#263d65 0%,#111d35 48%,#080f1e 100%);color:#f3e8cf;overflow:auto}
+.entry-gate[hidden]{display:none}
+.gate-stars{position:absolute;inset:0;opacity:.45;background-image:radial-gradient(#f3e8cf 1px,transparent 1px),radial-gradient(#e5a932 1px,transparent 1px);background-size:71px 71px,113px 113px;background-position:0 0,30px 42px;animation:star-drift 35s linear infinite}
+.gate-card{position:relative;width:min(100%,455px);padding:2.4rem;border:1px solid rgba(229,169,50,.38);border-radius:18px;background:rgba(13,24,45,.92);box-shadow:0 30px 100px rgba(0,0,0,.52);backdrop-filter:blur(14px);animation:gate-pop .8s cubic-bezier(.2,.8,.2,1) both}
+.gate-mark{width:54px;height:54px;display:grid;place-items:center;margin-bottom:1.2rem;border:1px solid #e5a932;border-radius:50%;font:800 2rem Alegreya,Georgia,serif;color:#e5a932;box-shadow:0 0 30px rgba(229,169,50,.18)}
+.gate-card .eyebrow{color:#e5a932}
+.gate-card h1{font-size:clamp(2.5rem,8vw,3.5rem);margin:.35rem 0 .75rem;color:#f3e8cf}
+.gate-description,.gate-footnote{color:#aeb8cc;margin:0}
+.code-hint{display:flex;align-items:center;justify-content:space-between;gap:.75rem;margin-top:1.1rem;padding:.65rem .9rem;border:1px dashed rgba(229,169,50,.55);border-radius:8px;background:rgba(229,169,50,.09);font-size:.92rem;color:#f3e8cf}
+.code-hint code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:700;font-size:.98rem;color:#e5a932;letter-spacing:.04em}
+.entry-form{display:grid;gap:.48rem;margin-top:1.15rem}
+.entry-form label{margin-top:.45rem;font-size:.9rem;font-weight:600;color:#f3e8cf}
+.entry-form input{width:100%;padding:.85rem 1rem;border:1px solid #2b4066;border-radius:7px;background:#091224;color:#f3e8cf;font:inherit;outline:none}
+.entry-form input:focus{border-color:#e5a932;box-shadow:0 0 0 3px rgba(229,169,50,.16)}
+.gate-submit{width:100%;margin-top:.6rem;background:#e5a932;color:#0d182d;border-color:#e5a932;justify-content:space-between}
+.gate-submit:hover{background:transparent;color:#e5a932}
+.entry-error{min-height:1.3rem;margin:0;color:#f08b78;font-size:.9rem}
+.gate-footnote{margin-top:1rem;font-size:.8rem;text-align:center}
+.gate-leave{animation:gate-out .8s ease forwards}
+body:not(.site-ready) main,body:not(.site-ready) header,body:not(.site-ready) footer{visibility:hidden}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.reveal.is-visible{opacity:1;transform:translateY(0)}
+
+@keyframes gate-pop{from{opacity:0;transform:translateY(24px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes gate-out{to{opacity:0;visibility:hidden;transform:scale(1.03)}}
+@keyframes star-drift{to{background-position:0 300px,30px 342px}}
+@keyframes float-donkey{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-12px) rotate(2deg)}}
+@keyframes ear-twitch{0%,82%,100%{transform:rotate(0deg)}88%{transform:rotate(-8deg)}94%{transform:rotate(3deg)}}
+@keyframes ear-twitch-r{0%,82%,100%{transform:rotate(0deg)}88%{transform:rotate(8deg)}94%{transform:rotate(-3deg)}}
+@keyframes orbit-spin{to{transform:rotate(360deg)}}
+@keyframes sparkle{0%,100%{opacity:.3;transform:scale(.8)}50%{opacity:1;transform:scale(1.2)}}
+
+@media (max-width:960px){
+  .hero,.story .cols{grid-template-columns:1fr;gap:2.2rem}
+  .mech-grid,.roadmap{grid-template-columns:repeat(2,1fr)}
+  .chapters,.chars{grid-template-columns:1fr}
   .strip .wrap{grid-template-columns:1fr}
   .strip div.f+div.f{border-left:0;border-top:1px solid var(--line)}
-  .team{grid-template-columns:1fr 1fr}
-  section{padding:3.5rem 0}
+  .team{grid-template-columns:repeat(2,1fr)}
 }
-@media (max-width:520px){.team{grid-template-columns:1fr}nav a:not(.btn){display:none}}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.eye,.glow{animation:none}}
-.hero{background:radial-gradient(ellipse at 78% 45%,rgba(227,167,47,.14),transparent 62%)}
-.scene{box-shadow:0 24px 60px rgba(0,0,0,.45),0 0 0 1px rgba(227,167,47,.25)}
-.av{box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--line)}
+@media(max-width:720px){
+  .gate-card{padding:1.7rem}
+  .visitor-greeting{display:none}
+  .game-coming{grid-template-columns:1fr;padding:1.5rem;gap:1rem}
+  .coming-art{min-height:190px}
+  .coming-donkey{width:135px;height:135px}
+  .orbit{width:155px;height:155px}.orbit-two{width:195px;height:195px}
+  .puzzle-opts{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  .team,.mech-grid,.roadmap{grid-template-columns:1fr}
+  nav a:not(.btn){display:none}
+  .hero-meta{grid-template-columns:1fr;gap:.75rem}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .eye,.glow,.gate-stars,.coming-donkey,.orbit,.spark,.donkey-ear-l,.donkey-ear-r{animation:none!important}
+  .reveal{opacity:1;transform:none;transition:none}
+}
 </style>
 </head>
 <body>
+<div class="entry-gate" id="entryGate">
+  <div class="gate-stars" aria-hidden="true"></div>
+  <div class="gate-card">
+    <div class="gate-mark">H</div>
+    <p class="eyebrow">HARNÂME EVRENİNE</p>
+    <h1>Yolculuğa<br>hazır mısın?</h1>
+    <p class="gate-description">İsmini oluştur, giriş kodunu yaz ve hikâyeye katıl.</p>
+    <div class="code-hint">
+      <span>Giriş için kodu yazın:</span>
+      <code>HARNAME-2026</code>
+    </div>
+    <form id="entryForm" class="entry-form">
+      <label for="visitorName">Görünmesini istediğin isim</label>
+      <input id="visitorName" name="visitorName" type="text" minlength="2" maxlength="24" autocomplete="nickname" placeholder="Örn. Gezgin" required>
+      <label for="entryCode">Giriş kodu</label>
+      <input id="entryCode" name="entryCode" type="text" autocomplete="off" placeholder="HARNAME-2026" required>
+      <p class="entry-error" id="entryError" role="alert"></p>
+      <button class="btn gate-submit" type="submit">Dünyaya gir <span>→</span></button>
+    </form>
+    <p class="gate-footnote">Bu isim yalnızca bu tarayıcı oturumunda hatırlanır.</p>
+  </div>
+</div>
+
+<div class="scroll-progress" id="scrollProgress"></div>
+
 <header class="top"><div class="wrap">
-  <a class="logo" href="#top">Harnâme</a>
-  <nav aria-label="Ana menü"><a href="#hikaye">Hikâye</a><a href="#ekip">Ekip</a><a class="btn" href="#oyun">Oyna</a></nav>
+  <a class="logo" href="#top"><span class="logo-badge">H</span>Harnâme</a>
+  <button class="visitor-greeting" id="visitorGreeting" type="button" title="Çıkış yap / İsmi değiştir" aria-live="polite"></button>
+  <nav aria-label="Ana menü">
+    <a href="#hikaye">Hikâye</a>
+    <a href="#mekanikler">Oynanış</a>
+    <a href="#bolumler">Bölümler</a>
+    <a href="#oyun">Oyun</a>
+    <a href="#ekip">Ekip</a>
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="Renk temasını değiştir">☼ Tema</button>
+    <a class="btn" href="#oyun">Oyna</a>
+  </nav>
 </div></header>
 
 <main id="top">
-<div class="wrap hero">
-  <div>
-    <h1>Harnâme: Eşeğin Yolculuğu</h1>
-    <p class="lead">Her şey tek bir tavsiyeyle başladı. Yolun nereye çıkacağını sen belirleyeceksin.</p>
-    <div class="actions"><a class="btn" href="#oyun">Oyuna git</a><a class="btn ghost" href="#hikaye">Hikâyeyi keşfet</a></div>
-  </div>
-  <div class="scene" aria-hidden="true"><img src="gorseller/ana-gorsel.jpg" alt="" onerror="this.remove()">
-    <svg viewBox="0 0 560 400" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a1330"/><stop offset=".55" stop-color="#2f4d8c"/><stop offset="1" stop-color="#e0915a"/></linearGradient>
-        <radialGradient id="moon"><stop offset="0" stop-color="#ffe2a0" stop-opacity=".6"/><stop offset="1" stop-color="#ffe2a0" stop-opacity="0"/></radialGradient>
-        <radialGradient id="lamp"><stop offset="0" stop-color="#ffd37a" stop-opacity=".85"/><stop offset="1" stop-color="#ffd37a" stop-opacity="0"/></radialGradient>
-        <linearGradient id="field" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a3b3a"/><stop offset="1" stop-color="#0a1124"/></linearGradient>
-        <linearGradient id="fur" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9c8a6"/><stop offset="1" stop-color="#9c8b6e"/></linearGradient>
-        <linearGradient id="wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b24b33"/><stop offset="1" stop-color="#7d2f20"/></linearGradient>
-        <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .5 0"/></filter>
-      </defs>
-      <rect width="560" height="400" fill="url(#sky)"/>
-      <g fill="#f1e6cc"><circle cx="60" cy="40" r="1.8"/><circle cx="150" cy="22" r="1.3"/><circle cx="240" cy="50" r="1.8"/><circle cx="330" cy="26" r="1.3"/><circle cx="395" cy="60" r="1.5"/><circle cx="520" cy="30" r="1.8"/><circle cx="90" cy="95" r="1.2"/><circle cx="300" cy="100" r="1.3"/></g>
-      <circle cx="470" cy="76" r="90" fill="url(#moon)"/>
-      <circle cx="470" cy="76" r="32" fill="#f6dc9c"/>
-      <path d="M0 270 Q90 215 190 262 T380 245 T560 265 V400H0Z" fill="#35517f" opacity=".8"/>
-      <path d="M0 300 Q120 250 250 295 T480 280 T560 295 V400H0Z" fill="#1b2f57"/>
-      <g fill="#0f1b36"><rect x="352" y="238" width="6" height="60"/><ellipse cx="355" cy="232" rx="26" ry="34"/><rect x="505" y="250" width="5" height="50"/><ellipse cx="507" cy="246" rx="20" ry="28"/></g>
-      <rect y="318" width="560" height="82" fill="url(#field)"/>
-      <rect x="40" y="160" width="230" height="160" fill="url(#wood)" stroke="#0a1124" stroke-width="3"/>
-      <path d="M62 160V320M84 160V320M106 160V320M128 160V320M150 160V320M172 160V320M194 160V320M216 160V320M238 160V320M260 160V320" stroke="#0a1124" stroke-opacity=".25" stroke-width="1.5"/>
-      <path d="M22 168 L155 66 L288 168Z" fill="#5e2418" stroke="#0a1124" stroke-width="3" stroke-linejoin="round"/>
-      <rect x="138" y="114" width="34" height="32" fill="#ffd37a" stroke="#0a1124" stroke-width="3"/>
-      <path d="M155 114V146M138 130H172" stroke="#0a1124" stroke-width="2"/>
-      <rect x="100" y="228" width="110" height="92" fill="#05080f" stroke="#f1e6cc" stroke-width="3"/>
-      <ellipse class="eye" cx="141" cy="280" rx="6" ry="4.5" fill="#ffd37a"/>
-      <ellipse class="eye" cx="170" cy="280" rx="6" ry="4.5" fill="#ffd37a"/>
-      <path d="M288 226V326" stroke="#2a1510" stroke-width="5"/>
-      <circle class="glow" cx="288" cy="244" r="55" fill="url(#lamp)"/>
-      <rect x="280" y="232" width="16" height="22" rx="3" fill="#ffd37a" stroke="#0a1124" stroke-width="2"/>
-      <ellipse cx="410" cy="338" rx="95" ry="9" fill="#000" opacity=".4"/>
-      <g transform="translate(405 338) scale(1.08)" stroke="#2a2118" stroke-width="2.5" stroke-linejoin="round">
-        <path d="M-62 -84 Q-84 -74 -78 -34" stroke="#2a2118" stroke-width="6" fill="none" stroke-linecap="round"/>
-        <ellipse cx="-78" cy="-28" rx="6" ry="10" fill="#2a2118"/>
-        <g fill="#b3a283"><path d="M-48 -52h11l-2 46h-8z"/><path d="M-30 -52h11l-1 46h-8z"/><path d="M26 -52h11l1 46h-8z"/><path d="M44 -52h11l2 46h-8z"/></g>
-        <g fill="#2a2118"><rect x="-47" y="-7" width="10" height="7"/><rect x="-29" y="-7" width="10" height="7"/><rect x="27" y="-7" width="10" height="7"/><rect x="45" y="-7" width="10" height="7"/></g>
-        <ellipse cx="0" cy="-72" rx="64" ry="31" fill="url(#fur)"/>
-        <path d="M-48 -92 Q0 -102 50 -90" stroke="#6b5a45" stroke-width="3" fill="none"/>
-        <path d="M38 -90 L60 -140 L86 -128 L66 -80Z" fill="url(#fur)"/>
-        <path d="M42 -94 L60 -142 L68 -138 L52 -90Z" fill="#3b2f26" stroke="none"/>
-        <ellipse cx="86" cy="-124" rx="23" ry="13" transform="rotate(28 86 -124)" fill="url(#fur)"/>
-        <ellipse cx="102" cy="-112" rx="11" ry="8.5" fill="#efe3c8"/>
-        <path d="M72 -138 L67 -176 L82 -142Z" fill="url(#fur)"/><path d="M71 -142 L69 -168 L77 -144Z" fill="#d9a49a" stroke="none"/>
-        <path d="M82 -134 L93 -172 L96 -136Z" fill="url(#fur)"/><path d="M85 -138 L92 -164 L93 -139Z" fill="#d9a49a" stroke="none"/>
-        <circle cx="90" cy="-129" r="2.8" fill="#14100c" stroke="none"/>
-        <circle cx="107" cy="-113" r="1.6" fill="#14100c" stroke="none"/>
-      </g>
-      <g stroke="#0a1124" stroke-width="2.5" stroke-linecap="round" fill="none"><path d="M18 400 Q22 372 30 360"/><path d="M30 400 Q32 376 42 366"/><path d="M520 400 Q524 376 534 364"/><path d="M536 400 Q538 380 548 370"/></g>
-      <rect width="560" height="400" filter="url(#grain)" opacity=".14"/>
-    </svg>
+<div class="hero-wrap">
+  <div class="wrap hero">
+    <div>
+      <div class="hero-tag"><span></span>TEKNOFEST 2026 • Eğitim ve Kültür Teknolojileri</div>
+      <h1>Harnâme: Eşeğin Yolculuğu</h1>
+      <p class="lead">XV. yüzyılın ölümsüz hiciv mesnevisi şimdi üç boyutlu bir gizlilik ve bulmaca dünyasında. Ahırdan kaç, ipuçlarını birleştir ve kendi sonunu yaz.</p>
+      <div class="actions">
+        <a class="btn" href="#oyun">Oyunu İncele</a>
+        <a class="btn ghost" href="#hikaye">Hikâyeyi Keşfet</a>
+      </div>
+      <div class="hero-meta">
+        <div><b>3 Bölüm</b><span>Kademeli bulmaca kurgusu</span></div>
+        <div><b>3B Dünya</b><span>Gizlilik ve keşif odaklı</span></div>
+        <div><b>1415 Mirası</b><span>Şeyhî’nin eserinden uyarlama</span></div>
+      </div>
+    </div>
+    <div class="scene" aria-hidden="true"><img src="gorseller/ana-gorsel.jpg" alt="" onerror="this.remove()">
+      <svg viewBox="0 0 560 400" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a1330"/><stop offset=".55" stop-color="#2f4d8c"/><stop offset="1" stop-color="#e0915a"/></linearGradient>
+          <radialGradient id="moon"><stop offset="0" stop-color="#ffe2a0" stop-opacity=".6"/><stop offset="1" stop-color="#ffe2a0" stop-opacity="0"/></radialGradient>
+          <radialGradient id="lamp"><stop offset="0" stop-color="#ffd37a" stop-opacity=".85"/><stop offset="1" stop-color="#ffd37a" stop-opacity="0"/></radialGradient>
+          <linearGradient id="field" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a3b3a"/><stop offset="1" stop-color="#0a1124"/></linearGradient>
+          <linearGradient id="fur" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9c8a6"/><stop offset="1" stop-color="#9c8b6e"/></linearGradient>
+          <linearGradient id="wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b24b33"/><stop offset="1" stop-color="#7d2f20"/></linearGradient>
+          <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .5 0"/></filter>
+        </defs>
+        <rect width="560" height="400" fill="url(#sky)"/>
+        <g fill="#f1e6cc"><circle cx="60" cy="40" r="1.8"/><circle cx="150" cy="22" r="1.3"/><circle cx="240" cy="50" r="1.8"/><circle cx="330" cy="26" r="1.3"/><circle cx="395" cy="60" r="1.5"/><circle cx="520" cy="30" r="1.8"/><circle cx="90" cy="95" r="1.2"/><circle cx="300" cy="100" r="1.3"/></g>
+        <circle cx="470" cy="76" r="90" fill="url(#moon)"/>
+        <circle cx="470" cy="76" r="32" fill="#f6dc9c"/>
+        <path d="M0 270 Q90 215 190 262 T380 245 T560 265 V400H0Z" fill="#35517f" opacity=".8"/>
+        <path d="M0 300 Q120 250 250 295 T480 280 T560 295 V400H0Z" fill="#1b2f57"/>
+        <g fill="#0f1b36"><rect x="352" y="238" width="6" height="60"/><ellipse cx="355" cy="232" rx="26" ry="34"/><rect x="505" y="250" width="5" height="50"/><ellipse cx="507" cy="246" rx="20" ry="28"/></g>
+        <rect y="318" width="560" height="82" fill="url(#field)"/>
+        <rect x="40" y="160" width="230" height="160" fill="url(#wood)" stroke="#0a1124" stroke-width="3"/>
+        <path d="M62 160V320M84 160V320M106 160V320M128 160V320M150 160V320M172 160V320M194 160V320M216 160V320M238 160V320M260 160V320" stroke="#0a1124" stroke-opacity=".25" stroke-width="1.5"/>
+        <path d="M22 168 L155 66 L288 168Z" fill="#5e2418" stroke="#0a1124" stroke-width="3" stroke-linejoin="round"/>
+        <rect x="138" y="114" width="34" height="32" fill="#ffd37a" stroke="#0a1124" stroke-width="3"/>
+        <path d="M155 114V146M138 130H172" stroke="#0a1124" stroke-width="2"/>
+        <rect x="100" y="228" width="110" height="92" fill="#05080f" stroke="#f1e6cc" stroke-width="3"/>
+        <ellipse class="eye" cx="141" cy="280" rx="6" ry="4.5" fill="#ffd37a"/>
+        <ellipse class="eye" cx="170" cy="280" rx="6" ry="4.5" fill="#ffd37a"/>
+        <path d="M288 226V326" stroke="#2a1510" stroke-width="5"/>
+        <circle class="glow" cx="288" cy="244" r="55" fill="url(#lamp)"/>
+        <rect x="280" y="232" width="16" height="22" rx="3" fill="#ffd37a" stroke="#0a1124" stroke-width="2"/>
+        <ellipse cx="410" cy="338" rx="95" ry="9" fill="#000" opacity=".4"/>
+        <g transform="translate(405 338) scale(1.08)" stroke="#2a2118" stroke-width="2.5" stroke-linejoin="round">
+          <path d="M-62 -84 Q-84 -74 -78 -34" stroke="#2a2118" stroke-width="6" fill="none" stroke-linecap="round"/>
+          <ellipse cx="-78" cy="-28" rx="6" ry="10" fill="#2a2118"/>
+          <g fill="#b3a283"><path d="M-48 -52h11l-2 46h-8z"/><path d="M-30 -52h11l-1 46h-8z"/><path d="M26 -52h11l1 46h-8z"/><path d="M44 -52h11l2 46h-8z"/></g>
+          <g fill="#2a2118"><rect x="-47" y="-7" width="10" height="7"/><rect x="-29" y="-7" width="10" height="7"/><rect x="27" y="-7" width="10" height="7"/><rect x="45" y="-7" width="10" height="7"/></g>
+          <ellipse cx="0" cy="-72" rx="64" ry="31" fill="url(#fur)"/>
+          <path d="M-48 -92 Q0 -102 50 -90" stroke="#6b5a45" stroke-width="3" fill="none"/>
+          <path d="M38 -90 L60 -140 L86 -128 L66 -80Z" fill="url(#fur)"/>
+          <path d="M42 -94 L60 -142 L68 -138 L52 -90Z" fill="#3b2f26" stroke="none"/>
+          <ellipse cx="86" cy="-124" rx="23" ry="13" transform="rotate(28 86 -124)" fill="url(#fur)"/>
+          <ellipse cx="102" cy="-112" rx="11" ry="8.5" fill="#efe3c8"/>
+          <path d="M72 -138 L67 -176 L82 -142Z" fill="url(#fur)"/><path d="M71 -142 L69 -168 L77 -144Z" fill="#d9a49a" stroke="none"/>
+          <path d="M82 -134 L93 -172 L96 -136Z" fill="url(#fur)"/><path d="M85 -138 L92 -164 L93 -139Z" fill="#d9a49a" stroke="none"/>
+          <circle cx="90" cy="-129" r="2.8" fill="#14100c" stroke="none"/>
+          <circle cx="107" cy="-113" r="1.6" fill="#14100c" stroke="none"/>
+        </g>
+        <g stroke="#0a1124" stroke-width="2.5" stroke-linecap="round" fill="none"><path d="M18 400 Q22 372 30 360"/><path d="M30 400 Q32 376 42 366"/><path d="M520 400 Q524 376 534 364"/><path d="M536 400 Q538 380 548 370"/></g>
+        <rect width="560" height="400" filter="url(#grain)" opacity=".14"/>
+      </svg>
+      <div class="scene-caption">
+        <span><b>Bölüm I:</b> Gece Yarısı Ahır Avlusu</span>
+        <span>Konsept Sahne</span>
+      </div>
+    </div>
   </div>
 </div>
 
 <div class="band" aria-hidden="true"></div>
 <div class="strip"><div class="wrap">
-  <div class="f"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M13 5 L16 16 M27 5 L24 16"/><ellipse cx="20" cy="26" rx="10" ry="9"/><circle cx="16" cy="25" r="1" fill="currentColor"/><circle cx="24" cy="25" r="1" fill="currentColor"/></svg><div><h3>Eşek sensin</h3><p>Ahırın içinde ve dışında, kimseye yakalanmadan ilerle.</p></div></div>
-  <div class="f"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M6 10h9a4 4 0 118 0h9v9a4 4 0 110 8v9H6z"/></svg><div><h3>Bulmacalarla ilerle</h3><p>Her bölümde çözmen gereken yeni bir engel var.</p></div></div>
-  <div class="f"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M6 8h11a3 3 0 013 3v22a3 3 0 00-3-3H6z M34 8H23a3 3 0 00-3 3v22a3 3 0 013-3h11z"/></svg><div><h3>Anadolu’dan bir hikâye</h3><p>Eski bir Anadolu mesnevisi olan Harnâme’den uyarlandı.</p></div></div>
+  <div class="f"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M13 5 L16 16 M27 5 L24 16"/><ellipse cx="20" cy="26" rx="10" ry="9"/><circle cx="16" cy="25" r="1.3" fill="var(--gold)" stroke="none"/><circle cx="24" cy="25" r="1.3" fill="var(--gold)" stroke="none"/></svg><div><h3>Eşek sensin</h3><p>Ahırın içinde ve dışında, nöbetçilere yakalanmadan gölgelerden ilerle.</p></div></div>
+  <div class="f"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M6 10h9a4 4 0 118 0h9v9a4 4 0 110 8v9H6z"/></svg><div><h3>Bulmacalarla ilerle</h3><p>Kilitli kapılar, saman balyaları ve dikkat dağıtıcı mekanizmalarla yolu aç.</p></div></div>
+  <div class="f"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M6 8h11a3 3 0 013 3v22a3 3 0 00-3-3H6z M34 8H23a3 3 0 00-3 3v22a3 3 0 013-3h11z"/></svg><div><h3>Anadolu’dan bir hikâye</h3><p>Klasik Türk edebiyatının başyapıtı Harnâme, modern oyun diliyle yeniden hayat buluyor.</p></div></div>
 </div></div>
 
 <section id="hikaye" class="story"><div class="wrap cols">
-  <div><h2>Hikâye</h2><p class="big">Bir ahır, bir eşek ve fazla kurnaz bir fikir.</p><div class="arch" aria-hidden="true">?</div></div>
   <div>
-    <p>Eski bir hikâye, yeni bir yolculuk. Küçük bir ahırda başlayan bir hile her şeyi değiştirdi.</p>
-    <p>Ne olduğunu ve kimin kazandığını oynayarak öğreneceksin. Gözlerini açık tut, duyduğun her söz bir ipucu olabilir.</p>
+    <p class="eyebrow">EDEBÎ MİRAS & KURGU</p>
+    <h2>Hikâye</h2>
+    <p class="big">Bir ahır, yorgun bir eşek ve boynuz umuduyla başlayan tehlikeli bir merak.</p>
+    <div class="poem-card">
+      <blockquote>“Bâtıl isteyü haktan ayrıldım<br>Boynuz umdum kulaktan ayrıldım”</blockquote>
+      <cite>— Şeyhî, Harnâme (XV. Yüzyıl)</cite>
+    </div>
+  </div>
+  <div>
+    <p>Ağır yükler altında ezilen zayıf bir eşek, semiz öküzlerin boynuzlarını ve rahat yaşamını görünce kendi kaderini sorgulamaya başlar. Bilge bir ihtiyarın verdiği o meşhur tavsiye, onu sıradan bir ahır hayatından çıkarıp geri dönüşü olmayan bir yolculuğa sürükler.</p>
+    <p>Oyunda yalnızca klasik metni izlemiyor; olayların perde arkasındaki diyalogları dinliyor, ipuçlarını topluyor ve eşeğin attığı her adımın sonucunu bizzat deneyimliyorsun.</p>
+    <p>Gözlerini açık tut: Ahır avlusunda fısıldanan her söz, yeşillik tarlaya giden yolda karşına çıkacak bir kilidin anahtarı olabilir.</p>
   </div>
 </div></section>
 
-<section id="oyun"><div class="wrap">
-  <h2>Oyna</h2>
-  <div class="frame" role="region" aria-label="Oyun alanı">
-    <div>
-      <svg viewBox="0 0 80 90" aria-hidden="true"><path d="M8 88V36a32 32 0 0164 0v52z" fill="none" stroke="#e3a72f" stroke-width="3"/><path d="M40 4v84" stroke="#e3a72f" stroke-width="2"/><circle cx="30" cy="58" r="4" fill="#e3a72f"/><circle cx="50" cy="58" r="4" fill="#e3a72f"/></svg>
-      <h3>Oyun hazırlanıyor</h3><p>İlk bölüm hazır olunca burada Chrome’da açılacak.</p>
+<section id="mekanikler" class="alt-bg"><div class="wrap">
+  <div class="sec-head">
+    <p class="eyebrow">OYNANIŞ DİNAMİKLERİ</p>
+    <h2>Nasıl Oynanır?</h2>
+    <p class="sec-sub">Kaba kuvvetin değil; zekânın, zamanlamanın ve çevreyi doğru okumanın kazandırdığı dört temel mekanik.</p>
+  </div>
+  <div class="mech-grid">
+    <article class="mech-card">
+      <div class="mech-icon"><svg viewBox="0 0 24 24"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6Z"/><circle cx="12" cy="12" r="3"/></svg></div>
+      <h3>Gölgelerde Gizlilik</h3>
+      <p>Fener ışıklarından ve çiftlik bekçilerinin görüş konisinden uzak durarak sessizce ilerle.</p>
+    </article>
+    <article class="mech-card">
+      <div class="mech-icon"><svg viewBox="0 0 24 24"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg></div>
+      <h3>Dikkat Dağıtma</h3>
+      <p>Kovaları devir, anırma sesini stratejik kullan ve muhafızları geçitlerden uzaklaştır.</p>
+    </article>
+    <article class="mech-card">
+      <div class="mech-icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg></div>
+      <h3>Çevresel Bulmacalar</h3>
+      <p>Saman balyalarını iterek yüksek platformlara ulaş, kaldıraçları ve su oluklarını çöz.</p>
+    </article>
+    <article class="mech-card">
+      <div class="mech-icon"><svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></div>
+      <h3>İpucu & Mesnevi Notları</h3>
+      <p>Haritada gizli parşömenleri toplayarak Harnâme’nin orijinal beyitlerini ve hikâye sırlarını aç.</p>
+    </article>
+  </div>
+</div></section>
+
+<section id="bolumler"><div class="wrap">
+  <div class="sec-head">
+    <p class="eyebrow">OYUN DÜNYASI</p>
+    <h2>Yolculuğun Üç Durağı</h2>
+    <p class="sec-sub">Her bölüm yeni bir atmosfer, farklı engeller ve hikâyenin derinleşen bir katmanını sunar.</p>
+  </div>
+  <div class="chapters">
+    <article class="chap">
+      <div>
+        <div class="chap-num">01</div>
+        <h3>Karanlık Ahır & Avlu</h3>
+        <p>Samanlıkların arasından sıyrıl, ahır kapısının sürgüsünü aç ve gece devriyesine yakalanmadan avludan çık.</p>
+      </div>
+      <span class="chap-tag">Gizlilik & Kaçış</span>
+    </article>
+    <article class="chap">
+      <div>
+        <div class="chap-num">02</div>
+        <h3>Değirmen Yolu</h3>
+        <p>Su çarkları ve yük arabalarıyla dolu vadide bilge ihtiyarın izini sür; nehir geçidindeki mekanizmayı çalıştır.</p>
+      </div>
+      <span class="chap-tag">Fizik Bulmacaları</span>
+    </article>
+    <article class="chap">
+      <div>
+        <div class="chap-num">03</div>
+        <h3>Yeşil Ekin Tarlası</h3>
+        <p>Semiz öküzlerin otladığı yasak tarlaya ulaş. Hırs ile kanaat arasındaki son sınavda kendi kaderinle yüzleş.</p>
+      </div>
+      <span class="chap-tag">Final & Yüzleşme</span>
+    </article>
+  </div>
+
+  <div class="sec-head" style="margin-top:4.5rem">
+    <p class="eyebrow">KARAKTERLER</p>
+    <h2>Hikâyenin Kahramanları</h2>
+  </div>
+  <div class="chars">
+    <div class="char-card">
+      <div class="char-top">
+        <div class="char-badge">🫏</div>
+        <div>
+          <span class="char-role">Ana Karakter</span>
+          <h3>Yorgun Eşek</h3>
+        </div>
+      </div>
+      <p>Kurnaz, çevik ve meraklı. Küçük cüssesini dar geçitlerde avantaja çevirir, zekâsıyla engelleri aşar.</p>
+    </div>
+    <div class="char-card">
+      <div class="char-top">
+        <div class="char-badge">🐂</div>
+        <div>
+          <span class="char-role">İmrenilen Figür</span>
+          <h3>Semiz Öküzler</h3>
+        </div>
+      </div>
+      <p>Taç gibi boynuzlarıyla tarlada özgürce gezen, eşeğin kendi halini sorgulamasına yol açan gösterişli sürü.</p>
+    </div>
+    <div class="char-card">
+      <div class="char-top">
+        <div class="char-badge">🕯️</div>
+        <div>
+          <span class="char-role">Rehber & Gözcü</span>
+          <h3>Bilge İhtiyar & Bekçi</h3>
+        </div>
+      </div>
+      <p>Biri sözleriyle yolculuğun fitilini ateşler, diğeri ise elindeki fenerle çiftliğin sınırlarını korur.</p>
     </div>
   </div>
 </div></section>
 
+<section id="oyun" class="alt-bg"><div class="wrap">
+  <h2>Oyna & Deneyimle</h2>
+  <div class="game-coming" role="region" aria-label="Oyun geliştirme durumu">
+    <div class="coming-art" aria-hidden="true">
+      <span class="orbit orbit-one"></span><span class="orbit orbit-two"></span>
+      <svg class="coming-donkey" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="donkeyCoat" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#d5c3a1"/>
+            <stop offset="1" stop-color="#8f7e62"/>
+          </linearGradient>
+        </defs>
+        <g class="donkey-ear-l">
+          <path d="M84 74 C68 38, 52 16, 46 20 C38 25, 52 60, 72 86 Z" fill="url(#donkeyCoat)" stroke="#2a2118" stroke-width="3.5" stroke-linejoin="round"/>
+          <path d="M78 72 C66 46, 55 28, 51 31 C47 34, 57 58, 71 78 Z" fill="#d9a49a"/>
+        </g>
+        <g class="donkey-ear-r">
+          <path d="M116 74 C132 38, 148 16, 154 20 C162 25, 148 60, 128 86 Z" fill="url(#donkeyCoat)" stroke="#2a2118" stroke-width="3.5" stroke-linejoin="round"/>
+          <path d="M122 72 C134 46, 145 28, 149 31 C153 34, 143 58, 129 78 Z" fill="#d9a49a"/>
+        </g>
+        <path d="M92 68 L100 50 L108 68 Z" fill="#3b2f26" stroke="#2a2118" stroke-width="2.5" stroke-linejoin="round"/>
+        <path d="M68 96 C68 72, 132 72, 132 96 C134 114, 124 128, 120 142 C117 156, 83 156, 80 142 C76 128, 66 114, 68 96 Z" fill="url(#donkeyCoat)" stroke="#2a2118" stroke-width="3.5" stroke-linejoin="round"/>
+        <ellipse cx="100" cy="138" rx="22" ry="18" fill="#efe3c8" stroke="#2a2118" stroke-width="3"/>
+        <circle cx="91" cy="135" r="2.8" fill="#2a2118"/>
+        <circle cx="109" cy="135" r="2.8" fill="#2a2118"/>
+        <path d="M91 146 Q100 152 109 146" fill="none" stroke="#2a2118" stroke-width="2.5" stroke-linecap="round"/>
+        <circle cx="83" cy="104" r="4.8" fill="#14100c"/>
+        <circle cx="81.5" cy="102.5" r="1.5" fill="#fff"/>
+        <circle cx="117" cy="104" r="4.8" fill="#14100c"/>
+        <circle cx="115.5" cy="102.5" r="1.5" fill="#fff"/>
+      </svg>
+      <span class="spark spark-one">✦</span><span class="spark spark-two">✧</span>
+    </div>
+    <div class="coming-copy">
+      <p class="eyebrow">YOLCULUK YAKINDA BAŞLIYOR</p>
+      <h3>Bu hikâyenin devamı oyunda.</h3>
+      <p>Ahırın kapıları açıldığında bulmacalar, keşfedilecek yollar ve Harnâme’nin dünyası seni bekliyor. Sürüm yayınlanmadan önce aşağıdaki mini bulmacayı deneyebilirsin.</p>
+      <div class="game-controls">
+        <button class="btn" id="togglePuzzle" type="button">Mini Bulmacayı Dene</button>
+        <span class="status-pill"><i></i> Alpha Sürümü Geliştiriliyor</span>
+      </div>
+      <div class="mini-puzzle" id="miniPuzzle" hidden>
+        <h4>Senaryo Testi: Ahır Kapısındaki Bekçi</h4>
+        <p>Gece yarısı ahır kapısında bekçi feneriyle nöbet tutuyor. Yan tarafta boş bir yem kovası, ileride ise gölgeli bir samanlık var. Eşek olarak ne yaparsın?</p>
+        <div class="puzzle-opts">
+          <button class="p-opt" type="button" data-answer="wrong1">1. Kapıya doğru koşup geçmeye çalışırım</button>
+          <button class="p-opt" type="button" data-answer="correct">2. Yem kovasını devirip gölgeden sızarım</button>
+          <button class="p-opt" type="button" data-answer="wrong2">3. Yüksek sesle anırıp bekçiyi çağırırım</button>
+        </div>
+        <div class="puzzle-result" id="puzzleResult" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section id="yol-haritasi"><div class="wrap">
+  <div class="sec-head">
+    <p class="eyebrow">PROJE SÜRECİ</p>
+    <h2>Geliştirme Yol Haritası</h2>
+    <p class="sec-sub">Fikirden oynanabilir 3B prototipe uzanan üretim aşamalarımız.</p>
+  </div>
+  <div class="roadmap">
+    <div class="step done">
+      <span class="step-status">Tamamlandı</span>
+      <h3>1. Senaryo & Uyarlama</h3>
+      <p>Harnâme metninin incelenmesi, bölüm akışı ve bulmaca kurgusunun yazılması.</p>
+    </div>
+    <div class="step done">
+      <span class="step-status">Tamamlandı</span>
+      <h3>2. 3B Model & Çevre</h3>
+      <p>Eşek karakter modeli, ahır mimarisi, değirmen ve tarla sahnelerinin tasarımı.</p>
+    </div>
+    <div class="step">
+      <span class="step-status">Devam Ediyor</span>
+      <h3>3. Oynanış & Yapay Zekâ</h3>
+      <p>Bekçi görüş sistemi, fizik tabanlı bulmacalar ve ses mekaniklerinin kodlanması.</p>
+    </div>
+    <div class="step pending">
+      <span class="step-status">Sıradaki Adım</span>
+      <h3>4. Test & Demo Yayını</h3>
+      <p>Optimizasyon, kullanıcı testleri ve oynanabilir demo sürümünün yayınlanması.</p>
+    </div>
+  </div>
+</div></section>
+
+<section id="sss" class="alt-bg"><div class="wrap">
+  <div class="sec-head">
+    <p class="eyebrow">MERAK EDİLENLER</p>
+    <h2>Sıkça Sorulan Sorular</h2>
+  </div>
+  <div class="faq-list">
+    <details class="faq" open>
+      <summary>Harnâme nedir ve oyun bu eseri nasıl işliyor?</summary>
+      <p>Harnâme, XV. yüzyıl şairi Şeyhî tarafından yazılmış ünlü bir hiciv mesnevisidir. Oyunumuz bu klasik eseri didaktik bir anlatım yerine, oyuncunun bizzat eşeği yöneterek bulmacalar çözdüğü etkileşimli bir maceraya dönüştürür.</p>
+    </details>
+    <details class="faq">
+      <summary>Oyun hangi platformlarda oynanabilecek?</summary>
+      <p>İlk aşamada bilgisayar (Windows) ve tarayıcı tabanlı WebGL demo sürümü olarak yayınlanması hedeflenmektedir.</p>
+    </details>
+    <details class="faq">
+      <summary>Oyunu oynamak için eseri önceden okumuş olmak gerekir mi?</summary>
+      <p>Hayır. Oyun, hikâyeyi sıfırdan anlaşılır ve sürükleyici biçimde sunar; ancak eseri bilen oyuncular diyaloglarda ve çevrede gizli edebi göndermeleri yakalayabilir.</p>
+    </details>
+  </div>
+</div></section>
+
 <section id="ekip"><div class="wrap">
-  <h2>Ekip</h2>
+  <div class="sec-head">
+    <p class="eyebrow">YAPIMCI KADRO</p>
+    <h2>Ekip</h2>
+    <p class="sec-sub">Kültürel mirası oyun teknolojileriyle buluşturan proje ekibimiz.</p>
+  </div>
   <ul class="team">
-    <li><div class="av">AS</div><div><b>Ad Soyad</b><span>Tasarım ve görseller</span></div></li>
-    <li><div class="av">AS</div><div><b>Ad Soyad</b><span>Yazılım</span></div></li>
-    <li><div class="av">AS</div><div><b>Ad Soyad</b><span>Yazılım</span></div></li>
-    <li><div class="av">AS</div><div><b>Ad Soyad</b><span>Görsel sanat</span></div></li>
-    <li><div class="av">AS</div><div><b>Ad Soyad</b><span>Görsel sanat</span></div></li>
-    <li><div class="av">AS</div><div><b>Ad Soyad</b><span>Rapor ve sunum</span></div></li>
+    <li><div class="av">NA</div><div><b>Narin Akyıldız</b><span>Arka plan tasarımı ve Harnâme alıntı değerlendirmesi</span></div></li>
+    <li><div class="av">AY</div><div><b>Ayşenaz</b><span>Senaryo yazımı</span></div></li>
+    <li><div class="av">DE</div><div><b>Deniz</b><span>Senaryo yazımı</span></div></li>
+    <li><div class="av">Nİ</div><div><b>Nisa</b><span>Senaryo yazımı</span></div></li>
+    <li><div class="av">EG</div><div><b>Egemen</b><span>Diyalog yazımı ve karakter ataması</span></div></li>
+    <li><div class="av">TU</div><div><b>Tuna</b><span>Diyalog yazımı ve karakter ataması</span></div></li>
   </ul>
 </div></section>
 </main>
 
 <div class="band" aria-hidden="true"></div>
-<footer><div class="wrap"><span>Harnâme: Eşeğin Yolculuğu</span><span>TEKNOFEST projesi</span></div></footer>
+<footer><div class="wrap">
+  <span><b>Harnâme: Eşeğin Yolculuğu</b> • TEKNOFEST 2026 Projesi</span>
+  <div class="footer-links">
+    <a href="#hikaye">Hikâye</a>
+    <a href="#mekanikler">Oynanış</a>
+    <a href="#bolumler">Bölümler</a>
+    <a href="#oyun">Oyna</a>
+    <a href="#ekip">Ekip</a>
+  </div>
+</div></footer>
+
+<script>
+(() => {
+  const ACCESS_CODE = "HARNAME-2026";
+  const sessionKey = "harname_session_name";
+  const themeKey = "harname_theme";
+  const root = document.documentElement;
+  const gate = document.getElementById("entryGate");
+  const form = document.getElementById("entryForm");
+  const nameInput = document.getElementById("visitorName");
+  const codeInput = document.getElementById("entryCode");
+  const error = document.getElementById("entryError");
+  const greeting = document.getElementById("visitorGreeting");
+  const themeBtn = document.getElementById("themeToggle");
+
+  const savedTheme = localStorage.getItem(themeKey);
+  if (savedTheme === "light" || savedTheme === "dark") {
+    root.dataset.theme = savedTheme;
+    if (themeBtn) themeBtn.textContent = savedTheme === "light" ? "☾ Tema" : "☼ Tema";
+  }
+
+  function enter(name) {
+    const safeName = name.trim().slice(0, 24);
+    if (!safeName) return;
+    sessionStorage.setItem(sessionKey, safeName);
+    greeting.textContent = `Hoş geldin, ${safeName} ✕`;
+    document.body.classList.add("site-ready");
+    gate.classList.add("gate-leave");
+    window.setTimeout(() => { gate.hidden = true; }, 850);
+  }
+
+  const previousName = sessionStorage.getItem(sessionKey);
+  if (previousName) {
+    nameInput.value = previousName;
+    greeting.textContent = `Hoş geldin, ${previousName} ✕`;
+    document.body.classList.add("site-ready");
+    gate.hidden = true;
+  }
+
+  greeting?.addEventListener("click", () => {
+    sessionStorage.removeItem(sessionKey);
+    document.body.classList.remove("site-ready");
+    gate.classList.remove("gate-leave");
+    gate.hidden = false;
+    codeInput.value = "";
+    nameInput.focus();
+  });
+
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const name = nameInput.value.trim();
+    const code = codeInput.value.trim().toUpperCase();
+    if (name.length < 2) {
+      error.textContent = "Lütfen en az 2 karakterlik bir isim yaz.";
+      nameInput.focus();
+      return;
+    }
+    if (code !== ACCESS_CODE) {
+      error.textContent = "Giriş kodu doğru değil. Kod: HARNAME-2026";
+      codeInput.value = "";
+      codeInput.focus();
+      return;
+    }
+    error.textContent = "";
+    enter(name);
+  });
+
+  themeBtn?.addEventListener("click", () => {
+    const isLight = root.dataset.theme === "light" || (!root.dataset.theme && window.matchMedia("(prefers-color-scheme: light)").matches);
+    const next = isLight ? "dark" : "light";
+    root.dataset.theme = next;
+    localStorage.setItem(themeKey, next);
+    themeBtn.textContent = next === "light" ? "☾ Tema" : "☼ Tema";
+  });
+
+  // Mini bulmaca etkileşimi
+  const togglePuzzle = document.getElementById("togglePuzzle");
+  const miniPuzzle = document.getElementById("miniPuzzle");
+  const puzzleResult = document.getElementById("puzzleResult");
+
+  togglePuzzle?.addEventListener("click", () => {
+    const isHidden = miniPuzzle.hidden;
+    miniPuzzle.hidden = !isHidden;
+    togglePuzzle.textContent = isHidden ? "Bulmacayı Gizle" : "Mini Bulmacayı Dene";
+  });
+
+  document.querySelectorAll(".p-opt").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const ans = btn.dataset.answer;
+      if (ans === "correct") {
+        puzzleResult.style.color = "#7ce38b";
+        puzzleResult.textContent = "✓ Doğru hamle! Kova devrildi, bekçi sese yöneldi ve sen gölgelerden avluya çıktın.";
+      } else if (ans === "wrong1") {
+        puzzleResult.style.color = "#f08b78";
+        puzzleResult.textContent = "✕ Fener ışığına yakalandın! Bekçi seni fark edip tekrar ahıra kapattı.";
+      } else {
+        puzzleResult.style.color = "#f08b78";
+        puzzleResult.textContent = "✕ Yerini belli ettin! Anırmak sadece uzaktaki muhafızları çekmek için işe yarar.";
+      }
+    });
+  });
+
+  const revealItems = document.querySelectorAll(".hero > div, .strip .f, .story .cols > div, .mech-card, .chap, .char-card, #oyun .game-coming, .step, details.faq, .team li");
+  revealItems.forEach((item) => item.classList.add("reveal"));
+  if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+    revealItems.forEach((item) => observer.observe(item));
+  } else {
+    revealItems.forEach((item) => item.classList.add("is-visible"));
+  }
+
+  const bar = document.getElementById("scrollProgress");
+  window.addEventListener("scroll", () => {
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    const amount = max > 0 ? (window.scrollY / max) * 100 : 0;
+    bar.style.width = `${amount}%`;
+  }, { passive: true });
+})();
+</script>
+
 </body>
 </html>
